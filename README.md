@@ -40,19 +40,18 @@ A través de módulos intuitivos, flujos claros y una interfaz adaptable, el sis
 
 ## 📱 Capturas de Pantalla
 
-*(Agrega aquí tus imágenes de la aplicación)*
 
 ---
 
-## 🚀 Cómo Ejecutar el Proyecto Localmente
+## 🛠️ Instalación Rápidas (Un solo comando)
 
-### Requisitos previos
-- Tener instalado **Docker** (v20.10+) y **Docker Compose** (v2.0+).
-- Tener instalado **Git**.
+Clona el repositorio y ejecuta el script de configuración automática:
 
-### Pasos de instalación
+```bash
+git clone git@github.com:felipeverdugo1/vacunacion-laravel.git
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/fe
-   cd sistema-vacunacion
+cd vacunacion-laravel
+
+chmod +x setup.sh
+
+./setup.sh
