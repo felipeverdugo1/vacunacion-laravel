@@ -14,7 +14,7 @@ class AddDniToUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('dni',8)->unique(); 
+            $table->string('dni', 8)->unique();
             $table->string('last_name')->nullable();
         });
     }
@@ -27,7 +27,7 @@ class AddDniToUsersTable extends Migration
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('dni'); 
+            $table->dropColumn('dni');
             $table->dropColumn('last_name');
         });
     }

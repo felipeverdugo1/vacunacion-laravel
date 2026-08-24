@@ -6,10 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use PhpParser\Node\Stmt\Return_;
-
-use function PHPUnit\Framework\isEmpty;
-use function PHPUnit\Framework\isNull;
 
 class Aplicacion extends Model
 {
@@ -24,6 +20,7 @@ class Aplicacion extends Model
         'updated_at',
         'deleted_at',
     ];
+
     protected $fillable = [
         'user_id',
         'vacuna_id',
@@ -38,13 +35,14 @@ class Aplicacion extends Model
         'laboratorio',
         'obs',
     ];
+
     protected $attributes = [
-        'estado' => 'PENDIENTE'
+        'estado' => 'PENDIENTE',
     ];
 
     public function getFechaSolicitudAttribute()
     {
-        return $this->created_at? $this->created_at->format('d-m-Y'):'No aplica';
+        return $this->created_at ? $this->created_at->format('d-m-Y') : 'No aplica';
     }
 
     public function vacunatorio(): BelongsTo
@@ -64,9 +62,10 @@ class Aplicacion extends Model
 
     public function puedeAnular()
     {
-        if ($this->estado === "PENDIENTE") {
+        if ($this->estado === 'PENDIENTE') {
             return true;
         }
+
         return false;
     }
 }

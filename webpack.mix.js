@@ -15,7 +15,11 @@ const mix = require('laravel-mix');
  //     require('postcss-import'),
  //     require('tailwindcss'),
  // ]);
- .sass('resources/sass/app.scss', 'public/css')
+ .sass('resources/sass/app.scss', 'public/css', {
+ 	sassOptions: {
+ 		quietDeps: true
+ 	}
+ })
  .options({
      postCss: [
          require('postcss-import'),

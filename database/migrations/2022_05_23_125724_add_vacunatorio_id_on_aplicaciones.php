@@ -13,7 +13,6 @@ class AddVacunatorioIdOnAplicaciones extends Migration
      */
     public function up()
     {
-        
         Schema::table('aplicaciones', function (Blueprint $table) {
             $table->date('fecha_turno')->nullable()->change();
             $table->unsignedBigInteger('vacunatorio_id')->nullable();

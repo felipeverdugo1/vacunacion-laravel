@@ -23,16 +23,16 @@ class CreateVacunatorioTable extends Migration
         });
         Vacunatorio::insert([
             [
-                'id'=> 1,
-                'nombre'=>'Centro',
+                'id' => 1,
+                'nombre' => 'Centro',
                 'zona' => 'Centro',
-            ],[
-                'id'=> 2,
-                'nombre'=>'Cementerio',
+            ], [
+                'id' => 2,
+                'nombre' => 'Cementerio',
                 'zona' => 'Cementerio',
-            ],[
-                'id'=> 3,
-                'nombre'=>'Terminal',
+            ], [
+                'id' => 3,
+                'nombre' => 'Terminal',
                 'zona' => 'Terminal',
             ],
         ]);

@@ -4,17 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Vacunatorio;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
-use Spatie\Permission\Models\Role;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
-use Kineticamobile\Lumki\Controllers\UserController as BaseController;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-
     /**
      * Display a listing of the resource.
      *
@@ -35,7 +33,7 @@ class UserController extends Controller
         ];
 
         $filtros = array_merge($defaults, $request->get('filtros', []));
-        $whereContains = fn ($column1,$column2,$text) => function ($q) use ($column1,$column2,$text) {
+        $whereContains = fn ($column1, $column2, $text) => function ($q) use ($column1, $column2, $text) {
             $matcher = Str::of($text)
                 ->replace(['\\', '_', '%'], ['\\\\', '\\_', '\\%'])
                 ->start('%')
@@ -43,8 +41,9 @@ class UserController extends Controller
             if ($column2 == '') {
                 return $q->where($column1, 'like', $matcher);
             }
+
             return $q->where($column1, 'like', $matcher)
-                ->orWhere($column2, 'like', $matcher);    
+                ->orWhere($column2, 'like', $matcher);
         };
         if ($request->has('ocultarBloqueados')) {
             $filtros['blocked'] = true;
@@ -52,14 +51,14 @@ class UserController extends Controller
             $filtros['blocked'] = false;
         }
         $users = User::query()
-            ->when(!empty($filtros['rol']), function ($q) use ($filtros) {
+            ->when(! empty($filtros['rol']), function ($q) use ($filtros) {
                 $q->whereHas('roles', function ($q2) use ($filtros) {
                     $q2->whereIn('name', $filtros['rol']);
                 });
             })
-            ->when(!empty($filtros['name']),$whereContains('name','last_name',$filtros['name']))
-            ->when(!empty($filtros['dni']),  $whereContains('dni','', $filtros['dni']))
-            ->when(!empty($filtros['blocked']), function ($qq) {
+            ->when(! empty($filtros['name']), $whereContains('name', 'last_name', $filtros['name']))
+            ->when(! empty($filtros['dni']), $whereContains('dni', '', $filtros['dni']))
+            ->when(! empty($filtros['blocked']), function ($qq) {
                 $qq->where('blocked_at', null);
             })
             ->sortable(['name' => 'desc'])
@@ -68,13 +67,13 @@ class UserController extends Controller
         return view('lumki::users.index', [
             'users' => $users,
             'filtros' => $filtros,
-            'roles' =>  $roles
+            'roles' => $roles,
         ]);
     }
 
     public function block(User $user)
     {
-        $user->blocked = !$user->blocked;
+        $user->blocked = ! $user->blocked;
         $user->save();
 
         return redirect()->route('lumki.users.index');
@@ -97,12 +96,10 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-
         $validatedData = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
@@ -148,7 +145,6 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -161,14 +157,15 @@ class UserController extends Controller
         }
 
         if ($request->has('email')) {
-            $rules['email'] = ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id];
+            $rules['email'] = ['required', 'string', 'email', 'max:255', 'unique:users,email,'.$user->id];
         }
 
         if ($request->filled('password')) {
             $rules['password'] = ['sometimes', 'required', 'string', 'min:8', 'confirmed'];
         }
-        if ($request->has('vacunatorio_id'))
+        if ($request->has('vacunatorio_id')) {
             $rules['vacunatorio_id'] = ['required'];
+        }
         $validatedData = $request->validate($rules);
 
         if ($request->filled('password')) {
@@ -193,6 +190,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $user->delete();
+
         return redirect()->route('lumki.users.index');
     }
 }

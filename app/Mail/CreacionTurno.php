@@ -7,12 +7,12 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-
 class CreacionTurno extends Mailable
 {
     use Queueable, SerializesModels;
 
     public $aplicacion;
+
     /**
      * Create a new message instance.
      *

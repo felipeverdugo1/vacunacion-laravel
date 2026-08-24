@@ -2,18 +2,17 @@
 
 namespace App\Models;
 
-use Laravel\Sanctum\HasApiTokens;
-use Kyslik\ColumnSortable\Sortable;
-use Laravel\Jetstream\HasProfilePhoto;
-use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Kyslik\ColumnSortable\Sortable;
 use Lab404\Impersonate\Models\Impersonate;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Jetstream\HasProfilePhoto;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
@@ -41,6 +40,7 @@ class User extends Authenticatable
         'fecha_nac',
         'vacunatorio_id',
     ];
+
     public $sortable = [
         'name',
         'email',
@@ -49,6 +49,7 @@ class User extends Authenticatable
         'fecha_nac',
         'vacunatorio_id',
     ];
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -68,8 +69,9 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'blocked_at' => 'datetime'
+        'blocked_at' => 'datetime',
     ];
+
     /**
      * The accessors to append to the model's array form.
      *
@@ -81,7 +83,7 @@ class User extends Authenticatable
 
     public function getNombreCompletoAttribute()
     {
-        return $this->name . ' ' . $this->last_name;
+        return $this->name.' '.$this->last_name;
     }
 
     public function getBlockedAttribute()

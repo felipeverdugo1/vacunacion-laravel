@@ -2,19 +2,40 @@
 
 namespace App\Http\Livewire;
 
-use Exception;
-use Carbon\Carbon;
-use Livewire\Component;
-use App\Models\Aplicacion;
 use App\Mail\AplicacionRecibida;
+use App\Models\Aplicacion;
+use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Livewire\Component;
 
 class AplicacionesEnfermeroComponent extends Component
 {
-    public $zona, $aplicaciones, $nombre,  $vacunas, $obs;
-    public $vacuna_id, $vacunatorios, $vacunatorio_id;
-    public  $aplicacion_id, $lote, $laboratorio, $aplicacion;
+    public $zona;
+
+    public $aplicaciones;
+
+    public $nombre;
+
+    public $vacunas;
+
+    public $obs;
+
+    public $vacuna_id;
+
+    public $vacunatorios;
+
+    public $vacunatorio_id;
+
+    public $aplicacion_id;
+
+    public $lote;
+
+    public $laboratorio;
+
+    public $aplicacion;
+
     public $isModalOpen = 0;
 
     public function render()
@@ -28,7 +49,6 @@ class AplicacionesEnfermeroComponent extends Component
 
     public function create()
     {
-
         $this->resetCreateForm();
         $this->openModalPopover();
     }
@@ -54,11 +74,10 @@ class AplicacionesEnfermeroComponent extends Component
 
     public function store()
     {
-
         $this->validate([
-            'aplicacion_id' => ['required',],
+            'aplicacion_id' => ['required'],
             'lote' => ['required', 'string'],
-            'laboratorio' => ['required', 'string']
+            'laboratorio' => ['required', 'string'],
         ]);
         $this->aplicacion = Aplicacion::find($this->aplicacion_id);
         $this->aplicacion->lote = $this->lote;
@@ -72,7 +91,7 @@ class AplicacionesEnfermeroComponent extends Component
         try {
             Mail::to($this->aplicacion->paciente->email)->send(new AplicacionRecibida($this->aplicacion));
         } catch (\Exception $e) {
-            return session()->flash('message', 'No se pudo enviar el mail con causa: ' . $e->getMessage());
+            return session()->flash('message', 'No se pudo enviar el mail con causa: '.$e->getMessage());
         }
         // session()->flash('message', $this->aplicacion ? 'Turno actualizado.' : 'Turno creado.');
 
@@ -85,21 +104,20 @@ class AplicacionesEnfermeroComponent extends Component
         $this->aplicacion = Aplicacion::findOrFail($id);
         $this->aplicacion_id = $id;
 
-
         $this->openModalPopover();
     }
 
     public function delete($id)
     {
         try {
-            $app =  Aplicacion::find($id);
-            $app->estado = "CANCELADA";
+            $app = Aplicacion::find($id);
+            $app->estado = 'CANCELADA';
             $app->save();
 
             session()->flash('message', 'Turno cancelado.');
         } catch (Exception $e) {
+            session()->flash('message', 'El turno para la vacuna '.Aplicacion::find($id)->vacuna->nombre.' no se puede eliminar.');
 
-            session()->flash('message', 'El turno para la vacuna ' . Aplicacion::find($id)->vacuna->nombre . ' no se puede eliminar.');
             return false;
         }
     }

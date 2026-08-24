@@ -3,20 +3,32 @@
 namespace App\Http\Livewire;
 
 use App\Mail\CreacionTurno;
-use Exception;
-use Carbon\Carbon;
-use App\Models\Vacuna;
-use Livewire\Component;
 use App\Models\Aplicacion;
+use App\Models\Vacuna;
 use App\Models\Vacunatorio;
 use App\Rules\ValidadorVacunas;
+use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Livewire\Component;
 
 class MisAplicacionesComponent extends Component
 {
-    public $aplicaciones, $nombre,  $vacunas, $aplicacionesPendientes;
-    public $vacuna_id, $vacunatorios, $vacunatorio_id;
+    public $aplicaciones;
+
+    public $nombre;
+
+    public $vacunas;
+
+    public $aplicacionesPendientes;
+
+    public $vacuna_id;
+
+    public $vacunatorios;
+
+    public $vacunatorio_id;
+
     public $isModalOpen = 0;
 
     public function render()
@@ -29,7 +41,6 @@ class MisAplicacionesComponent extends Component
 
     public function create()
     {
-
         $this->resetCreateForm();
         $this->openModalPopover();
     }
@@ -50,7 +61,6 @@ class MisAplicacionesComponent extends Component
     {
         $this->vacuna_id = null;
         $this->vacunatorio_id = null;
-      
     }
 
     public function store()
@@ -58,7 +68,7 @@ class MisAplicacionesComponent extends Component
         //  dd($this);
         $this->validate([
             'vacuna_id' => ['required', new ValidadorVacunas()],
-            'vacunatorio_id' => ['required']
+            'vacunatorio_id' => ['required'],
         ]);
 
         $apl = $this->vacuna_id;
@@ -73,7 +83,7 @@ class MisAplicacionesComponent extends Component
             $fechaUltimo = $fechaMinima;
         }
         $fechaTurno = $fechaUltimo->addDay();
-        $user_id =  Auth::user()->id;
+        $user_id = Auth::user()->id;
         $turno = Aplicacion::create(
             [
                 'vacuna_id' => $this->vacuna_id,
@@ -83,7 +93,6 @@ class MisAplicacionesComponent extends Component
             ]
         );
 
-
         session()->flash('message', 'Turno creado.');
 
         $this->closeModalPopover();
@@ -91,11 +100,8 @@ class MisAplicacionesComponent extends Component
         try {
             Mail::to($turno->paciente->email)->send(new CreacionTurno($turno));
         } catch (\Exception $e) {
-
-            return session()->flash('message', 'No se pudo enviar el mail con causa: ' . $e->getMessage());
+            return session()->flash('message', 'No se pudo enviar el mail con causa: '.$e->getMessage());
         }
-       
-
     }
 
     // public function edit($id)
@@ -110,14 +116,14 @@ class MisAplicacionesComponent extends Component
     public function delete($id)
     {
         try {
-            $app =  Aplicacion::find($id);
-            $app->estado = "CANCELADA";
+            $app = Aplicacion::find($id);
+            $app->estado = 'CANCELADA';
             $app->save();
 
             session()->flash('message', 'Turno cancelado.');
         } catch (Exception $e) {
+            session()->flash('message', 'El turno para la vacuna '.Aplicacion::find($id)->vacuna->nombre.' no se puede eliminar.');
 
-            session()->flash('message', 'El turno para la vacuna ' . Aplicacion::find($id)->vacuna->nombre . ' no se puede eliminar.');
             return false;
         }
     }

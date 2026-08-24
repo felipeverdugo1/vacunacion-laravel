@@ -1,14 +1,14 @@
 <?php
 
-$lumkiPermission = "manage users";
+$lumkiPermission = 'manage users';
 
 return [
-    "prefix" => 'lumki',
-    "lumkiPermission" => $lumkiPermission,
-    "middleware" => [
-        "web",
-        "auth:sanctum",
-        "can:$lumkiPermission"
+    'prefix' => 'lumki',
+    'lumkiPermission' => $lumkiPermission,
+    'middleware' => [
+        'web',
+        'auth:sanctum',
+        "can:$lumkiPermission",
     ],
     'custom_fields' => [
         // [
@@ -17,5 +17,5 @@ return [
         //     'label' => 'Username',
         //     'placeholder' => 'Username',
         // ],
-    ]
+    ],
 ];

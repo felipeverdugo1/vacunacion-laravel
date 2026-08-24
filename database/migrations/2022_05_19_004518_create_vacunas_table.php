@@ -23,20 +23,20 @@ class CreateVacunasTable extends Migration
         });
         $vacunas = [
             [
-                'nombre'              => 'Covid-19',
-                'restriccion_etarea'  => '',
-                'distancia_dosis'     => '3',
-                'requiere_validacion' => false
+                'nombre' => 'Covid-19',
+                'restriccion_etarea' => '',
+                'distancia_dosis' => '3',
+                'requiere_validacion' => false,
             ], [
-                'nombre'              => 'Gripe',
-                'restriccion_etarea'  => '60',
-                'distancia_dosis'     => '12',
-                'requiere_validacion' => false
+                'nombre' => 'Gripe',
+                'restriccion_etarea' => '60',
+                'distancia_dosis' => '12',
+                'requiere_validacion' => false,
             ], [
-                'nombre'              => 'Fiebre amarilla',
-                'restriccion_etarea'  => '',
-                'distancia_dosis'     => '',
-                'requiere_validacion' => true
+                'nombre' => 'Fiebre amarilla',
+                'restriccion_etarea' => '',
+                'distancia_dosis' => '',
+                'requiere_validacion' => true,
             ],
         ];
         foreach ($vacunas as $vacuna) {

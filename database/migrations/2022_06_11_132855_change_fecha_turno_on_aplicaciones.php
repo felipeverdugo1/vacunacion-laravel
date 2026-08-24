@@ -14,7 +14,7 @@ class ChangeFechaTurnoOnAplicaciones extends Migration
     public function up()
     {
         Schema::table('aplicaciones', function (Blueprint $table) {
-            $table->dateTime('fecha_turno')->nullable()->change();           
+            $table->dateTime('fecha_turno')->nullable()->change();
         });
     }
 
@@ -26,7 +26,7 @@ class ChangeFechaTurnoOnAplicaciones extends Migration
     public function down()
     {
         Schema::table('aplicaciones', function (Blueprint $table) {
-            $table->date('fecha_turno')->nullable()->change();           
-        }); 
+            $table->date('fecha_turno')->nullable()->change();
+        });
     }
 }

@@ -1,0 +1,97 @@
+name: CI Laravel Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # -------------------------------------------------------------
+  # JOB 1: Linter / Estilo de Código (PHP Pint)
+  # -------------------------------------------------------------
+  lint-php:
+    name: Code Style (Pint)
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Configurar PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.0'
+        tools: laravel/pint
+
+    - name: Correr Linter de PHP
+      run: pint --test
+
+  # -------------------------------------------------------------
+  # JOB 2: Compilación de Assets Frontend (NPM)
+  # -------------------------------------------------------------
+  build-assets:
+    name: Frontend Assets (NPM / Mix)
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Configurar Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+
+    - name: Instalar dependencias JS y compilar
+      run: |
+        npm ci
+        npm run production
+
+  # -------------------------------------------------------------
+  # JOB 3: Pruebas Unitarias e Integración (PHPUnit)
+  # -------------------------------------------------------------
+  tests:
+    name: Tests (PHPUnit)
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0.32
+        env:
+          MYSQL_DATABASE: turnero_vacunatorio_db_test
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Configurar PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.0'
+        extensions: mbstring, dom, fileinfo, mysql, gd
+        tools: composer:v2
+
+    - name: Preparar .env
+      run: |
+        cp .env.example .env
+        sed -i 's/DB_HOST=127.0.0.1/DB_HOST=127.0.0.1/' .env
+        sed -i 's/DB_DATABASE=turnero_vacunatorio_db/DB_DATABASE=turnero_vacunatorio_db_test/' .env
+        sed -i 's/DB_USERNAME=turneroUser/DB_USERNAME=root/' .env
+        sed -i 's/DB_PASSWORD=develop/DB_PASSWORD=root/' .env
+
+    - name: Instalar Composer
+      run: composer install --prefer-dist --no-progress
+
+    - name: Generar Key & Migrar
+      run: |
+        php artisan key:generate
+        php artisan migrate --force
+
+    - name: Correr PHPUnit
+      run: php artisan test

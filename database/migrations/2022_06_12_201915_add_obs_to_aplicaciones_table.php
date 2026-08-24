@@ -14,7 +14,7 @@ class AddObsToAplicacionesTable extends Migration
     public function up()
     {
         Schema::table('aplicaciones', function (Blueprint $table) {
-           $table->string('obs')->after('estado')->nullable();
+            $table->string('obs')->after('estado')->nullable();
         });
     }
 

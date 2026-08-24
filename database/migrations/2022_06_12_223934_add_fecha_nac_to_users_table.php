@@ -14,7 +14,7 @@ class AddFechaNacToUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-           $table->date('fecha_nac')->nullable();
+            $table->date('fecha_nac')->nullable();
         });
     }
 

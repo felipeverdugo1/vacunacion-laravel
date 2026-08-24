@@ -14,7 +14,7 @@ class MakeNullableUserTokenOnUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('user_token')->nullable()->change(); 
+            $table->string('user_token')->nullable()->change();
             $table->timestamp('blocked_at')->nullable();
         });
     }
@@ -27,7 +27,7 @@ class MakeNullableUserTokenOnUsersTable extends Migration
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('user_token')->nullable(false)->change(); 
+            $table->string('user_token')->nullable(false)->change();
             $table->dropColumn('blocked_at');
         });
     }
